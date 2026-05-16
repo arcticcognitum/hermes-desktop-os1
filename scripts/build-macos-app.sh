@@ -284,6 +284,9 @@ if [[ -d "$LOCALIZATION_SOURCE_PATH" ]]; then
     find "$LOCALIZATION_SOURCE_PATH" -maxdepth 1 -name "*.lproj" -type d -exec cp -R {} "$RESOURCES_PATH/" \;
 fi
 verify_localization_resources
+xattr -cr "$BUNDLE_PATH"
+xattr -dr com.apple.FinderInfo "$BUNDLE_PATH" 2>/dev/null || true
+xattr -dr 'com.apple.fileprovider.fpfs#P' "$BUNDLE_PATH" 2>/dev/null || true
 sign_bundle
 
 echo

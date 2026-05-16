@@ -15,7 +15,8 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(path: "Vendor/SwiftTerm")
+        .package(path: "Vendor/SwiftTerm"),
+        .package(url: "https://github.com/swiftlang/swift-testing.git", exact: "6.1.3")
     ],
     targets: [
         .executableTarget(
@@ -30,7 +31,10 @@ let package = Package(
         ),
         .testTarget(
             name: "OS1Tests",
-            dependencies: ["OS1"],
+            dependencies: [
+                "OS1",
+                .product(name: "Testing", package: "swift-testing")
+            ],
             path: "Tests/OS1Tests"
         )
     ]
